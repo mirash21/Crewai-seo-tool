@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Tool - Оптимизация контента</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .language-select {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .language-option {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .language-option:hover {
+            border-color: #667eea;
+        }
+
+        .language-option.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-score {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .result-score .label {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .keyword-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .keyword-tag {
+            padding: 6px 14px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .keyword-tag.secondary {
+            background: #764ba2;
+        }
+
+        .keyword-tag.longtail {
+            background: #f093fb;
+        }
+
+        .meta-box {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .error {
+            background: #fee;
+            border-left: 4px solid #f44;
+            color: #c44;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <style>
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .recommendation-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .recommendation-item.high {
+            border-left-color: #dc3545;
+        }
+
+        .recommendation-item.medium {
+            border-left-color: #ffc107;
+        }
+
+        .recommendation-item.low {
+            border-left-color: #28a745;
+        }
+    </style>
+    <style>
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .language-select {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 SEO Tool - Оптимизация контента</h1>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="content">Контент</div>
+            <div class="tab" data-tab="url">URL</div>
+        </div>
+
+        <div id="tab-content" class="tab-content active">
+            <div class="input-group">
+                <label>Заголовок страницы</label>
+                <input type="text" id="title" placeholder="Введите заголовок страницы">
+            </div>
+
+            <div class="input-group">
+                <label>Описание страницы (Meta Description)</label>
+                <input type="text" id="description" placeholder="Введите описание для мета-тегов">
+            </div>
+
+            <div class="input-group">
+                <label>Контент страницы</label>
+                <textarea id="content" placeholder="Вставьте или введите контент вашей страницы здесь..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Выберите язык</label>
+                <div class="language-select">
+                    <div class="language-option active" data-lang="ru">🇷🇺 Русский</div>
+                    <div class="language-option" data-lang="en">🇬🇧 English</div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-secondary" onclick="clearForm()">Очистить</button>
+                <button class="btn-primary" id="optimizeBtn" onclick="optimizeContent()">
+                    Оптимизировать
+                </button>
+            </div>
+        </div>
+
+        <div id="tab-url" class="tab-content">
+            <div class="input-group">
+                <label>URL страницы</label>
+                <input type="url" id="url" placeholder="https://example.com/page">
+            </div>
+
+            <div class="buttons">
+                <button class="btn-secondary" onclick="clearUrlForm()">Очистить</button>
+                <button class="btn-primary" id="analyzeUrlBtn" onclick="analyzeUrl()">
+                    Проанализировать URL
+                </button>
+            </div>
+        </div>
+
+        <div class="error" id="error"></div>
+
+        <div class="results" id="results">
+            <div class="result-score">
+                <div class="label">Общий SEO рейтинг</div>
+                <div id="overallScore">0</div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-title">📊 Анализ контента</div>
+                <div id="contentAnalysis"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-title">🏷️ Оптимизированные мета-теги</div>
+                <div id="metaTags"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-title">🔑 Семантическое ядро</div>
+                <div id="keywords"></div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-title">💡 Рекомендации</div>
+                <div id="recommendations"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLanguage = 'ru';
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Language selection
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.language-option').forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+                selectedLanguage = option.dataset.lang;
+            });
+        });
+
+        // API base URL
+        const API_BASE = 'http://localhost:8000/api/v1';
+
+        // Check API availability on page load
+        async function checkApiStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                if (response.ok) {
+                    console.log('✅ API сервер доступен');
+                    return true;
+                } else {
+                    console.warn('⚠️ API сервер недоступен');
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Ошибка подключения к API:', error);
+                showError('API сервер недоступен. Запустите start_api.bat перед использованием.');
+                return false;
+            }
+        }
+
+        // Check API on page load
+        checkApiStatus();
+
+        // Show error
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = '❌ ' + message;
+            errorDiv.classList.add('show');
+            setTimeout(() => errorDiv.classList.remove('show'), 8000);
+        }
+
+        // Clear forms
+        function clearForm() {
+            document.getElementById('title').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('content').value = '';
+            document.getElementById('results').classList.remove('show');
+        }
+
+        function clearUrlForm() {
+            document.getElementById('url').value = '';
+            document.getElementById('results').classList.remove('show');
+        }
+
+        // Validate URL
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Validate form
+        function validateForm() {
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const content = document.getElementById('content').value.trim();
+
+            if (!title) {
+                showError('Пожалуйста, введите заголовок страницы');
+                return false;
+            }
+            if (!description) {
+                showError('Пожалуйста, введите описание страницы');
+                return false;
+            }
+            if (!content) {
+                showError('Пожалуйста, введите контент страницы');
+                return false;
+            }
+            if (content.length < 100) {
+                showError('Контент слишком короткий. Введите минимум 100 символов');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Optimize content
+        async function optimizeContent() {
+            if (!validateForm()) return;
+
+            const btn = document.getElementById('optimizeBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Анализируем...';
+            btn.classList.add('btn-loading');
+            btn.disabled = true;
+
+            try {
+                // Check if API is available first
+                const healthCheck = await fetch(`${API_BASE}/health`);
+                if (!healthCheck.ok) {
+                    throw new Error('API сервер недоступен. Убедитесь, что API запущен на порту 8000.');
+                }
+
+                const response = await fetch(`${API_BASE}/optimize/full`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        content: document.getElementById('content').value,
+                        title: document.getElementById('title').value,
+                        description: document.getElementById('description').value,
+                        language: selectedLanguage
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Ошибка сервера (${response.status}): ${errorText || 'Неизвестная ошибка'}`);
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Ошибка оптимизации');
+                }
+
+                displayResults(result);
+            } catch (error) {
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    showError('Не удалось подключиться к API серверу. Убедитесь, что API запущен на http://localhost:8000');
+                } else {
+                    showError(error.message || 'Произошла ошибка. Попробуйте снова.');
+                }
+                console.error('Optimization error:', error);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.classList.remove('btn-loading');
+                btn.disabled = false;
+            }
+        }
+
+        // Analyze URL
+        async function analyzeUrl() {
+            const url = document.getElementById('url').value.trim();
+
+            if (!url) {
+                showError('Пожалуйста, введите URL страницы');
+                return;
+            }
+
+            if (!isValidUrl(url)) {
+                showError('Неверный формат URL. Пример: https://example.com');
+                return;
+            }
+
+            const btn = document.getElementById('analyzeUrlBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Проверяем...';
+            btn.classList.add('btn-loading');
+            btn.disabled = true;
+
+            try {
+                // Fetch URL content via our proxy server
+                const response = await fetch(`${API_BASE}/fetch-url`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка загрузки URL: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Не удалось загрузить URL');
+                }
+
+                const data = result.data;
+                document.getElementById('title').value = data.title || '';
+                document.getElementById('description').value = data.description || '';
+                document.getElementById('content').value = data.content || '';
+
+                // Switch to content tab
+                document.querySelector('.tab[data-tab="content"]').click();
+                
+                // Auto-optimize after loading
+                setTimeout(() => {
+                    optimizeContent();
+                }, 500);
+
+            } catch (error) {
+                showError(error.message || 'Не удалось загрузить URL. Убедитесь, что ссылка доступна.');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.classList.remove('btn-loading');
+                btn.disabled = false;
+            }
+        }
+
+        // Display results
+        function displayResults(result) {
+            document.getElementById('results').classList.add('show');
+
+            // Overall score
+            document.getElementById('overallScore').textContent = result.overall_score || 0;
+
+            // Content analysis
+            const analysis = result.content_analysis?.basic_analysis || {};
+            document.getElementById('contentAnalysis').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                        <div class="meta-label">Слов</div>
+                        <div class="meta-value">${analysis.word_count || 0}</div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                        <div class="meta-label">Предложений</div>
+                        <div class="meta-value">${analysis.sentence_count || 0}</div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                        <div class="meta-label">Читаемость</div>
+                        <div class="meta-value">${analysis.readability_score || 0}/100</div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                        <div class="meta-label">Заголовки H1</div>
+                        <div class="meta-value">${analysis.header_structure?.h1 || 0}</div>
+                    </div>
+                </div>
+            `;
+
+            // Meta tags
+            const meta = result.meta_tags?.optimized_meta || {};
+            document.getElementById('metaTags').innerHTML = `
+                <div class="meta-box">
+                    <div class="meta-label">Title (заголовок)</div>
+                    <div class="meta-value">${meta.title || 'Не указан'}</div>
+                </div>
+                <div class="meta-box">
+                    <div class="meta-label">Description (описание)</div>
+                    <div class="meta-value">${meta.description || 'Не указано'}</div>
+                </div>
+                <div class="meta-box">
+                    <div class="meta-label">Ключевые слова</div>
+                    <div class="keyword-list">
+                        ${(meta.keywords || []).map(k => `<span class="keyword-tag">${k}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Keywords
+            const keywords = result.keywords?.keywords || {};
+            document.getElementById('keywords').innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Основные ключевые слова</div>
+                    <div class="keyword-list">
+                        ${(keywords.primary_keywords || []).map(k => `<span class="keyword-tag">${k}</span>`).join('')}
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Второстепенные ключевые слова</div>
+                    <div class="keyword-list">
+                        ${(keywords.secondary_keywords || []).map(k => `<span class="keyword-tag secondary">${k}</span>`).join('')}
+                    </div>
+                </div>
+                <div>
+                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Long-tail ключевые слова</div>
+                    <div class="keyword-list">
+                        ${(keywords.long_tail_keywords || []).map(k => `<span class="keyword-tag longtail">${k}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Recommendations
+            const recs = result.recommendations?.recommendations || {};
+            const issues = recs.priority_issues || [];
+            document.getElementById('recommendations').innerHTML = issues.length > 0 
+                ? issues.map(issue => `
+                    <div class="recommendation-item ${issue.severity}">
+                        <strong>${issue.issue}</strong><br>
+                        <small>${issue.solution}</small>
+                    </div>
+                `).join('')
+                : '<p style="color: #28a745;">✅ Отлично! Критических проблем не найдено.</p>';
+        }
+    </script>
+</body>
+</html>

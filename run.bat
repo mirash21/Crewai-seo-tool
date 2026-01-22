@@ -1,0 +1,6 @@
+@echo off
+echo Activating virtual environment...
+call X:\Coding_Work\CrewAI\.venv\Scripts\activate.bat
+echo Starting SEO Tool...
+python x:\Coding_Work\CrewAI\main.py
+pause
