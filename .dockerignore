@@ -9,7 +9,7 @@ dist/
 build/
 *.egg
 
-# Virtual environments
+# Virtual Environment
 venv/
 .venv/
 env/
@@ -21,27 +21,41 @@ ENV/
 *.swp
 *.swo
 *~
+.DS_Store
 
 # Logs
-logs/*.log
+logs/
 *.log
 
-# OS
-.DS_Store
-Thumbs.db
+# Environment
+.env
+.env.local
 
 # Git
 .git/
 .gitignore
 
 # Docker
-docker-compose.override.yml
+Dockerfile
+docker-compose.yml
 .dockerignore
-
-# Cache
-.pytest_cache/
-.cache/
+docker-*.bat
 
 # Documentation
 *.md
-docs/
+LICENSE
+CONTRIBUTING.md
+
+# Screenshots
+Scrins/
+
+# Temporary files
+1.14.0
+*.tmp
+*.bak
+
+# CI/CD
+.github/
+
+# MCP config (contains secrets reference)
+mcp-github-config.json
