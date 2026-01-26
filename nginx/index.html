@@ -3,737 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEO Tool - Оптимизация контента</title>
+    <title>CrewAI SEO Tool - Оптимизация контента</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
-
         .container {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 900px;
-            width: 100%;
-            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
-
-        h1 {
-            color: #667eea;
-            margin-bottom: 30px;
+        header {
             text-align: center;
-            font-size: 28px;
+            color: white;
+            margin-bottom: 30px;
         }
-
-        .input-group {
-            margin-bottom: 25px;
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .status {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
         }
-
-        label {
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #666;
+        }
+        .tab:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .tab.active {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
             display: block;
             margin-bottom: 8px;
+            font-weight: 600;
             color: #333;
-            font-weight: 500;
-            font-size: 14px;
         }
-
-        input, textarea, select {
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            font-family: inherit;
-        }
-
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .language-select {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .language-option {
-            flex: 1;
             padding: 12px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: white;
+            font-size: 1em;
+            transition: border-color 0.3s;
         }
-
-        .language-option:hover {
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
             border-color: #667eea;
         }
-
-        .language-option.active {
-            border-color: #667eea;
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        button.submit-btn {
+            width: 100%;
+            padding: 15px 30px;
             background: #667eea;
             color: white;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        button {
-            flex: 1;
-            padding: 14px 28px;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
+            border-radius: 10px;
+            font-size: 1.1em;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: bold;
+            transition: all 0.3s;
         }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #f5f5f5;
-            color: #333;
-        }
-
-        .btn-secondary:hover {
-            background: #e0e0e0;
-        }
-
-        .btn-loading {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .results {
+        button.submit-btn:hover { background: #5568d3; transform: translateY(-2px); }
+        button.submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .result {
             margin-top: 30px;
-            padding: 25px;
-            background: #f8f9fa;
-            border-radius: 8px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
             display: none;
         }
-
-        .results.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
+        .result.show { display: block; }
+        .result h3 { margin-bottom: 15px; color: #667eea; }
         .result-section {
-            margin-bottom: 25px;
-            padding: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
             background: white;
             border-radius: 8px;
-            border-left: 4px solid #667eea;
         }
-
-        .result-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #667eea;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .result-score {
-            font-size: 36px;
-            font-weight: 700;
-            color: #667eea;
+        .result-section h4 { margin-bottom: 10px; color: #333; }
+        .result-section ul { margin-left: 20px; }
+        .result-section li { margin-bottom: 5px; }
+        .loading {
+            display: none;
             text-align: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            padding: 40px;
         }
-
-        .result-score .label {
-            font-size: 14px;
-            font-weight: 400;
-            opacity: 0.9;
+        .loading.show { display: block; }
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
         }
-
-        .keyword-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .keyword-tag {
-            padding: 6px 14px;
+            display: inline-block;
+            padding: 5px 15px;
+            margin: 5px;
             background: #667eea;
             color: white;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
+            font-size: 0.9em;
         }
-
-        .keyword-tag.secondary {
-            background: #764ba2;
+        .keyword-tag.competition-high { background: #f44336; }
+        .keyword-tag.competition-medium { background: #ff9800; }
+        .keyword-tag.competition-low { background: #4CAF50; }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#667eea var(--score), #e0e0e0 var(--score));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
         }
-
-        .keyword-tag.longtail {
-            background: #f093fb;
+        .score-inner {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
         }
-
-        .meta-box {
-            background: #f0f0f0;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        .meta-label {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-
-        .meta-value {
-            font-size: 14px;
-            color: #333;
-            font-weight: 500;
-        }
-
         .error {
-            background: #fee;
-            border-left: 4px solid #f44;
-            color: #c44;
+            background: #ffebee;
+            color: #c62828;
             padding: 15px;
             border-radius: 8px;
             margin-top: 20px;
             display: none;
         }
-
-        .error.show {
-            display: block;
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #f3f3f3;
-            border-top: 2px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 10px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-    <style>
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e0e0e0;
-        }
-
-        .tab {
-            padding: 10px 20px;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            margin-bottom: -2px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .tab:hover {
-            color: #667eea;
-        }
-
-        .tab.active {
-            border-bottom-color: #667eea;
-            color: #667eea;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .recommendation-item {
-            padding: 12px;
-            margin-bottom: 10px;
-            background: white;
-            border-radius: 6px;
-            border-left: 3px solid #ffc107;
-        }
-
-        .recommendation-item.high {
-            border-left-color: #dc3545;
-        }
-
-        .recommendation-item.medium {
-            border-left-color: #ffc107;
-        }
-
-        .recommendation-item.low {
-            border-left-color: #28a745;
-        }
-    </style>
-    <style>
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .language-select {
-                flex-direction: column;
-            }
-        }
+        .error.show { display: block; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🔍 SEO Tool - Оптимизация контента</h1>
+        <header>
+            <h1>🚀 CrewAI SEO Tool</h1>
+            <p>AI-powered SEO optimization tool</p>
+            <div class="status">✓ API Online</div>
+        </header>
 
         <div class="tabs">
-            <div class="tab active" data-tab="content">Контент</div>
-            <div class="tab" data-tab="url">URL</div>
+            <button class="tab active" onclick="showTab('optimize')">🔍 Полная оптимизация</button>
+            <button class="tab" onclick="showTab('analyze')">📊 Анализ контента</button>
+            <button class="tab" onclick="showTab('meta')">🏷️ Мета-теги</button>
+            <button class="tab" onclick="showTab('keywords')">🔑 Ключевые слова</button>
+            <button class="tab" onclick="showTab('recommendations')">💡 Рекомендации</button>
+            <button class="tab" onclick="showTab('url')">🌐 Загрузить по URL</button>
         </div>
 
-        <div id="tab-content" class="tab-content active">
-            <div class="input-group">
-                <label>Заголовок страницы</label>
-                <input type="text" id="title" placeholder="Введите заголовок страницы">
+        <!-- Полная оптимизация -->
+        <div id="optimize" class="tab-content active">
+            <h2>🔍 Полная оптимизация контента</h2>
+            <div class="form-group">
+                <label>Заголовок страницы (Title)</label>
+                <input type="text" id="optimize-title" placeholder="Введите заголовок">
             </div>
-
-            <div class="input-group">
-                <label>Описание страницы (Meta Description)</label>
-                <input type="text" id="description" placeholder="Введите описание для мета-тегов">
+            <div class="form-group">
+                <label>Описание (Description)</label>
+                <textarea id="optimize-description" placeholder="Введите описание страницы"></textarea>
             </div>
-
-            <div class="input-group">
-                <label>Контент страницы</label>
-                <textarea id="content" placeholder="Вставьте или введите контент вашей страницы здесь..."></textarea>
+            <div class="form-group">
+                <label>Контент</label>
+                <textarea id="optimize-content" placeholder="Введите ваш контент для оптимизации"></textarea>
             </div>
-
-            <div class="input-group">
-                <label>Выберите язык</label>
-                <div class="language-select">
-                    <div class="language-option active" data-lang="ru">🇷🇺 Русский</div>
-                    <div class="language-option" data-lang="en">🇬🇧 English</div>
+            <div class="form-group">
+                <label>Язык</label>
+                <select id="optimize-language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <button class="submit-btn" onclick="optimizeContent()">Оптимизировать контент</button>
+            
+            <div class="loading" id="optimize-loading">
+                <div class="loading-spinner"></div>
+                <p>Анализируем контент...</p>
+            </div>
+            
+            <div class="error" id="optimize-error"></div>
+            
+            <div class="result" id="optimize-result">
+                <h3>📊 Результаты оптимизации</h3>
+                <div class="score-circle" style="--score: 56.63%">
+                    <div class="score-inner" id="optimize-score">56.63</div>
                 </div>
-            </div>
-
-            <div class="buttons">
-                <button class="btn-secondary" onclick="clearForm()">Очистить</button>
-                <button class="btn-primary" id="optimizeBtn" onclick="optimizeContent()">
-                    Оптимизировать
-                </button>
+                
+                <div class="result-section" id="optimize-meta"></div>
+                <div class="result-section" id="optimize-keywords"></div>
+                <div class="result-section" id="optimize-recommendations"></div>
             </div>
         </div>
 
-        <div id="tab-url" class="tab-content">
-            <div class="input-group">
+        <!-- Анализ контента -->
+        <div id="analyze" class="tab-content">
+            <h2>📊 Анализ контента</h2>
+            <div class="form-group">
+                <label>Контент для анализа</label>
+                <textarea id="analyze-content" placeholder="Введите контент для анализа"></textarea>
+            </div>
+            <button class="submit-btn" onclick="analyzeContent()">Анализировать</button>
+            
+            <div class="loading" id="analyze-loading">
+                <div class="loading-spinner"></div>
+                <p>Анализируем...</p>
+            </div>
+            
+            <div class="error" id="analyze-error"></div>
+            
+            <div class="result" id="analyze-result"></div>
+        </div>
+
+        <!-- Мета-теги -->
+        <div id="meta" class="tab-content">
+            <h2>🏷️ Генерация мета-тегов</h2>
+            <div class="form-group">
+                <label>Заголовок</label>
+                <input type="text" id="meta-title" placeholder="Введите заголовок">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="meta-description" placeholder="Введите описание"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Контент</label>
+                <textarea id="meta-content" placeholder="Введите контент"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Язык</label>
+                <select id="meta-language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <button class="submit-btn" onclick="generateMeta()">Сгенерировать мета-теги</button>
+            
+            <div class="loading" id="meta-loading">
+                <div class="loading-spinner"></div>
+                <p>Генерируем...</p>
+            </div>
+            
+            <div class="error" id="meta-error"></div>
+            
+            <div class="result" id="meta-result"></div>
+        </div>
+
+        <!-- Ключевые слова -->
+        <div id="keywords" class="tab-content">
+            <h2>🔑 Генерация ключевых слов</h2>
+            <div class="form-group">
+                <label>Контент</label>
+                <textarea id="keywords-content" placeholder="Введите контент для анализа"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Язык</label>
+                <select id="keywords-language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <button class="submit-btn" onclick="generateKeywords()">Сгенерировать ключевые слова</button>
+            
+            <div class="loading" id="keywords-loading">
+                <div class="loading-spinner"></div>
+                <p>Генерируем...</p>
+            </div>
+            
+            <div class="error" id="keywords-error"></div>
+            
+            <div class="result" id="keywords-result"></div>
+        </div>
+
+        <!-- Рекомендации -->
+        <div id="recommendations" class="tab-content">
+            <h2>💡 SEO Рекомендации</h2>
+            <div class="form-group">
+                <label>Контент</label>
+                <textarea id="recommendations-content" placeholder="Введите контент"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Заголовок</label>
+                <input type="text" id="recommendations-title" placeholder="Введите заголовок">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="recommendations-description" placeholder="Введите описание"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Язык</label>
+                <select id="recommendations-language">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <button class="submit-btn" onclick="getRecommendations()">Получить рекомендации</button>
+            
+            <div class="loading" id="recommendations-loading">
+                <div class="loading-spinner"></div>
+                <p>Анализируем...</p>
+            </div>
+            
+            <div class="error" id="recommendations-error"></div>
+            
+            <div class="result" id="recommendations-result"></div>
+        </div>
+
+        <!-- Загрузка по URL -->
+        <div id="url" class="tab-content">
+            <h2>🌐 Загрузка контента по URL</h2>
+            <div class="form-group">
                 <label>URL страницы</label>
-                <input type="url" id="url" placeholder="https://example.com/page">
+                <input type="url" id="fetch-url" placeholder="https://example.com/page">
             </div>
-
-            <div class="buttons">
-                <button class="btn-secondary" onclick="clearUrlForm()">Очистить</button>
-                <button class="btn-primary" id="analyzeUrlBtn" onclick="analyzeUrl()">
-                    Проанализировать URL
-                </button>
+            <button class="submit-btn" onclick="fetchUrl()">Загрузить контент</button>
+            
+            <div class="loading" id="fetch-loading">
+                <div class="loading-spinner"></div>
+                <p>Загружаем...</p>
             </div>
-        </div>
-
-        <div class="error" id="error"></div>
-
-        <div class="results" id="results">
-            <div class="result-score">
-                <div class="label">Общий SEO рейтинг</div>
-                <div id="overallScore">0</div>
-            </div>
-
-            <div class="result-section">
-                <div class="result-title">📊 Анализ контента</div>
-                <div id="contentAnalysis"></div>
-            </div>
-
-            <div class="result-section">
-                <div class="result-title">🏷️ Оптимизированные мета-теги</div>
-                <div id="metaTags"></div>
-            </div>
-
-            <div class="result-section">
-                <div class="result-title">🔑 Семантическое ядро</div>
-                <div id="keywords"></div>
-            </div>
-
-            <div class="result-section">
-                <div class="result-title">💡 Рекомендации</div>
-                <div id="recommendations"></div>
-            </div>
+            
+            <div class="error" id="fetch-error"></div>
+            
+            <div class="result" id="fetch-result"></div>
         </div>
     </div>
 
     <script>
-        let selectedLanguage = 'ru';
-
-        // Tab switching
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                
-                tab.classList.add('active');
-                document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
-            });
-        });
-
-        // Language selection
-        document.querySelectorAll('.language-option').forEach(option => {
-            option.addEventListener('click', () => {
-                document.querySelectorAll('.language-option').forEach(o => o.classList.remove('active'));
-                option.classList.add('active');
-                selectedLanguage = option.dataset.lang;
-            });
-        });
-
-        // API base URL
-        const API_BASE = 'http://localhost:8000/api/v1';
-
-        // Check API availability on page load
-        async function checkApiStatus() {
-            try {
-                const response = await fetch(`${API_BASE}/health`);
-                if (response.ok) {
-                    console.log('✅ API сервер доступен');
-                    return true;
-                } else {
-                    console.warn('⚠️ API сервер недоступен');
-                    return false;
-                }
-            } catch (error) {
-                console.error('❌ Ошибка подключения к API:', error);
-                showError('API сервер недоступен. Запустите start_api.bat перед использованием.');
-                return false;
-            }
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`[onclick="showTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
         }
 
-        // Check API on page load
-        checkApiStatus();
-
-        // Show error
-        function showError(message) {
-            const errorDiv = document.getElementById('error');
-            errorDiv.textContent = '❌ ' + message;
-            errorDiv.classList.add('show');
-            setTimeout(() => errorDiv.classList.remove('show'), 8000);
-        }
-
-        // Clear forms
-        function clearForm() {
-            document.getElementById('title').value = '';
-            document.getElementById('description').value = '';
-            document.getElementById('content').value = '';
-            document.getElementById('results').classList.remove('show');
-        }
-
-        function clearUrlForm() {
-            document.getElementById('url').value = '';
-            document.getElementById('results').classList.remove('show');
-        }
-
-        // Validate URL
-        function isValidUrl(string) {
-            try {
-                new URL(string);
-                return true;
-            } catch (_) {
-                return false;
-            }
-        }
-
-        // Validate form
-        function validateForm() {
-            const title = document.getElementById('title').value.trim();
-            const description = document.getElementById('description').value.trim();
-            const content = document.getElementById('content').value.trim();
-
-            if (!title) {
-                showError('Пожалуйста, введите заголовок страницы');
-                return false;
-            }
-            if (!description) {
-                showError('Пожалуйста, введите описание страницы');
-                return false;
-            }
-            if (!content) {
-                showError('Пожалуйста, введите контент страницы');
-                return false;
-            }
-            if (content.length < 100) {
-                showError('Контент слишком короткий. Введите минимум 100 символов');
-                return false;
-            }
-
-            return true;
-        }
-
-        // Optimize content
         async function optimizeContent() {
-            if (!validateForm()) return;
+            const data = {
+                content: document.getElementById('optimize-content').value,
+                title: document.getElementById('optimize-title').value,
+                description: document.getElementById('optimize-description').value,
+                language: document.getElementById('optimize-language').value
+            };
 
-            const btn = document.getElementById('optimizeBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<span class="spinner"></span> Анализируем...';
-            btn.classList.add('btn-loading');
-            btn.disabled = true;
-
-            try {
-                // Check if API is available first
-                const healthCheck = await fetch(`${API_BASE}/health`);
-                if (!healthCheck.ok) {
-                    throw new Error('API сервер недоступен. Убедитесь, что API запущен на порту 8000.');
-                }
-
-                const response = await fetch(`${API_BASE}/optimize/full`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        content: document.getElementById('content').value,
-                        title: document.getElementById('title').value,
-                        description: document.getElementById('description').value,
-                        language: selectedLanguage
-                    })
-                });
-
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    throw new Error(`Ошибка сервера (${response.status}): ${errorText || 'Неизвестная ошибка'}`);
-                }
-
-                const result = await response.json();
-
-                if (!result.success) {
-                    throw new Error(result.error || 'Ошибка оптимизации');
-                }
-
-                displayResults(result);
-            } catch (error) {
-                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
-                    showError('Не удалось подключиться к API серверу. Убедитесь, что API запущен на http://localhost:8000');
-                } else {
-                    showError(error.message || 'Произошла ошибка. Попробуйте снова.');
-                }
-                console.error('Optimization error:', error);
-            } finally {
-                btn.innerHTML = originalText;
-                btn.classList.remove('btn-loading');
-                btn.disabled = false;
-            }
+            await callAPI('/api/v1/optimize/full', data, 'optimize');
         }
 
-        // Analyze URL
-        async function analyzeUrl() {
-            const url = document.getElementById('url').value.trim();
+        async function analyzeContent() {
+            const data = {
+                content: document.getElementById('analyze-content').value
+            };
 
-            if (!url) {
-                showError('Пожалуйста, введите URL страницы');
-                return;
-            }
+            await callAPI('/api/v1/analyze/content', data, 'analyze');
+        }
 
-            if (!isValidUrl(url)) {
-                showError('Неверный формат URL. Пример: https://example.com');
-                return;
-            }
+        async function generateMeta() {
+            const data = {
+                content: document.getElementById('meta-content').value,
+                title: document.getElementById('meta-title').value,
+                description: document.getElementById('meta-description').value,
+                language: document.getElementById('meta-language').value
+            };
 
-            const btn = document.getElementById('analyzeUrlBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<span class="spinner"></span> Проверяем...';
-            btn.classList.add('btn-loading');
-            btn.disabled = true;
+            await callAPI('/api/v1/meta/generate', data, 'meta');
+        }
+
+        async function generateKeywords() {
+            const data = {
+                content: document.getElementById('keywords-content').value,
+                language: document.getElementById('keywords-language').value
+            };
+
+            await callAPI('/api/v1/keywords/generate', data, 'keywords');
+        }
+
+        async function getRecommendations() {
+            const data = {
+                content: document.getElementById('recommendations-content').value,
+                title: document.getElementById('recommendations-title').value,
+                description: document.getElementById('recommendations-description').value,
+                language: document.getElementById('recommendations-language').value
+            };
+
+            await callAPI('/api/v1/recommendations', data, 'recommendations');
+        }
+
+        async function fetchUrl() {
+            const data = {
+                url: document.getElementById('fetch-url').value
+            };
+
+            await callAPI('/api/v1/fetch-url', data, 'fetch');
+        }
+
+        async function callAPI(endpoint, data, prefix) {
+            const loadingEl = document.getElementById(`${prefix}-loading`);
+            const errorEl = document.getElementById(`${prefix}-error`);
+            const resultEl = document.getElementById(`${prefix}-result`);
+
+            loadingEl.classList.add('show');
+            errorEl.classList.remove('show');
+            resultEl.classList.remove('show');
 
             try {
-                // Fetch URL content via our proxy server
-                const response = await fetch(`${API_BASE}/fetch-url`, {
+                const response = await fetch(endpoint, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ url: url })
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
                 });
 
-                if (!response.ok) {
-                    throw new Error(`Ошибка загрузки URL: ${response.status}`);
-                }
-
                 const result = await response.json();
-
-                if (!result.success) {
-                    throw new Error(result.error || 'Не удалось загрузить URL');
-                }
-
-                const data = result.data;
-                document.getElementById('title').value = data.title || '';
-                document.getElementById('description').value = data.description || '';
-                document.getElementById('content').value = data.content || '';
-
-                // Switch to content tab
-                document.querySelector('.tab[data-tab="content"]').click();
                 
-                // Auto-optimize after loading
-                setTimeout(() => {
-                    optimizeContent();
-                }, 500);
+                loadingEl.classList.remove('show');
 
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'API Error');
+                }
+
+                displayResult(result, prefix);
             } catch (error) {
-                showError(error.message || 'Не удалось загрузить URL. Убедитесь, что ссылка доступна.');
-            } finally {
-                btn.innerHTML = originalText;
-                btn.classList.remove('btn-loading');
-                btn.disabled = false;
+                loadingEl.classList.remove('show');
+                errorEl.textContent = `Ошибка: ${error.message}`;
+                errorEl.classList.add('show');
             }
         }
 
-        // Display results
-        function displayResults(result) {
-            document.getElementById('results').classList.add('show');
-
-            // Overall score
-            document.getElementById('overallScore').textContent = result.overall_score || 0;
-
-            // Content analysis
-            const analysis = result.content_analysis?.basic_analysis || {};
-            document.getElementById('contentAnalysis').innerHTML = `
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
-                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
-                        <div class="meta-label">Слов</div>
-                        <div class="meta-value">${analysis.word_count || 0}</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
-                        <div class="meta-label">Предложений</div>
-                        <div class="meta-value">${analysis.sentence_count || 0}</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
-                        <div class="meta-label">Читаемость</div>
-                        <div class="meta-value">${analysis.readability_score || 0}/100</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 10px; border-radius: 6px;">
-                        <div class="meta-label">Заголовки H1</div>
-                        <div class="meta-value">${analysis.header_structure?.h1 || 0}</div>
-                    </div>
-                </div>
-            `;
-
-            // Meta tags
-            const meta = result.meta_tags?.optimized_meta || {};
-            document.getElementById('metaTags').innerHTML = `
-                <div class="meta-box">
-                    <div class="meta-label">Title (заголовок)</div>
-                    <div class="meta-value">${meta.title || 'Не указан'}</div>
-                </div>
-                <div class="meta-box">
-                    <div class="meta-label">Description (описание)</div>
-                    <div class="meta-value">${meta.description || 'Не указано'}</div>
-                </div>
-                <div class="meta-box">
-                    <div class="meta-label">Ключевые слова</div>
-                    <div class="keyword-list">
-                        ${(meta.keywords || []).map(k => `<span class="keyword-tag">${k}</span>`).join('')}
-                    </div>
-                </div>
-            `;
-
-            // Keywords
-            const keywords = result.keywords?.keywords || {};
-            document.getElementById('keywords').innerHTML = `
-                <div style="margin-bottom: 15px;">
-                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Основные ключевые слова</div>
-                    <div class="keyword-list">
-                        ${(keywords.primary_keywords || []).map(k => `<span class="keyword-tag">${k}</span>`).join('')}
-                    </div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Второстепенные ключевые слова</div>
-                    <div class="keyword-list">
-                        ${(keywords.secondary_keywords || []).map(k => `<span class="keyword-tag secondary">${k}</span>`).join('')}
-                    </div>
-                </div>
-                <div>
-                    <div class="meta-label" style="font-weight: 600; margin-bottom: 8px;">Long-tail ключевые слова</div>
-                    <div class="keyword-list">
-                        ${(keywords.long_tail_keywords || []).map(k => `<span class="keyword-tag longtail">${k}</span>`).join('')}
-                    </div>
-                </div>
-            `;
-
-            // Recommendations
-            const recs = result.recommendations?.recommendations || {};
-            const issues = recs.priority_issues || [];
-            document.getElementById('recommendations').innerHTML = issues.length > 0 
-                ? issues.map(issue => `
-                    <div class="recommendation-item ${issue.severity}">
-                        <strong>${issue.issue}</strong><br>
-                        <small>${issue.solution}</small>
-                    </div>
-                `).join('')
-                : '<p style="color: #28a745;">✅ Отлично! Критических проблем не найдено.</p>';
+        function displayResult(result, prefix) {
+            const resultEl = document.getElementById(`${prefix}-result`);
+            
+            if (prefix === 'optimize') {
+                document.getElementById('optimize-score').textContent = result.overall_score.toFixed(2);
+                
+                // Meta tags
+                let metaHtml = '<h4>🏷️ Оптимизированные мета-теги</h4>';
+                if (result.meta_tags && result.meta_tags.optimized_meta) {
+                    metaHtml += `<p><strong>Title:</strong> ${result.meta_tags.optimized_meta.title}</p>`;
+                    metaHtml += `<p><strong>Description:</strong> ${result.meta_tags.optimized_meta.description}</p>`;
+                }
+                document.getElementById('optimize-meta').innerHTML = metaHtml;
+                
+                // Keywords
+                let keywordsHtml = '<h4>🔑 Ключевые слова</h4>';
+                if (result.keywords && result.keywords.keywords) {
+                    const { primary_keywords, secondary_keywords, long_tail_keywords, competition } = result.keywords.keywords;
+                    
+                    keywordsHtml += '<p><strong>Основные:</strong></p>';
+                    primary_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'medium';
+                        keywordsHtml += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                    
+                    keywordsHtml += '<p><strong>Второстепенные:</strong></p>';
+                    secondary_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'medium';
+                        keywordsHtml += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                    
+                    keywordsHtml += '<p><strong>Long-tail:</strong></p>';
+                    long_tail_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'low';
+                        keywordsHtml += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                }
+                document.getElementById('optimize-keywords').innerHTML = keywordsHtml;
+                
+                // Recommendations
+                let recsHtml = '<h4>💡 Рекомендации</h4>';
+                if (result.recommendations && result.recommendations.recommendations) {
+                    const recs = result.recommendations.recommendations;
+                    if (recs.priority_issues && recs.priority_issues.length > 0) {
+                        recsHtml += '<h5>Приоритетные проблемы:</h5><ul>';
+                        recs.priority_issues.forEach(issue => {
+                            recsHtml += `<li><strong>${issue.issue}</strong> (${issue.severity}): ${issue.solution}</li>`;
+                        });
+                        recsHtml += '</ul>';
+                    }
+                    if (recs.quick_wins) {
+                        recsHtml += '<h5>Быстрые результаты:</h5><ul>';
+                        recs.quick_wins.forEach(win => recsHtml += `<li>${win}</li>`);
+                        recsHtml += '</ul>';
+                    }
+                }
+                document.getElementById('optimize-recommendations').innerHTML = recsHtml;
+            } else if (prefix === 'analyze') {
+                let html = '<h4>📊 Результаты анализа</h4>';
+                if (result.content_analysis) {
+                    const basic = result.content_analysis.basic_analysis;
+                    html += `<p><strong>Слов:</strong> ${basic.word_count}</p>`;
+                    html += `<p><strong>Предложений:</strong> ${basic.sentence_count}</p>`;
+                    html += `<p><strong>Средняя длина слова:</strong> ${basic.avg_word_length}</p>`;
+                    html += `<p><strong>Индекс читаемости:</strong> ${basic.readability_score}</p>`;
+                    html += `<p><strong>Язык:</strong> ${basic.language}</p>`;
+                }
+                resultEl.innerHTML = html;
+            } else if (prefix === 'meta') {
+                let html = '<h4>🏷️ Оптимизированные мета-теги</h4>';
+                if (result.optimized_meta) {
+                    html += `<p><strong>Title:</strong> ${result.optimized_meta.title}</p>`;
+                    html += `<p><strong>Description:</strong> ${result.optimized_meta.description}</p>`;
+                    if (result.optimized_meta.keywords) {
+                        html += `<p><strong>Keywords:</strong> ${result.optimized_meta.keywords.join(', ')}</p>`;
+                    }
+                }
+                resultEl.innerHTML = html;
+            } else if (prefix === 'keywords') {
+                let html = '<h4>🔑 Ключевые слова</h4>';
+                if (result.keywords) {
+                    const { primary_keywords, secondary_keywords, long_tail_keywords, competition } = result.keywords;
+                    
+                    html += '<p><strong>Основные:</strong></p>';
+                    primary_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'medium';
+                        html += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                    
+                    html += '<p><strong>Второстепенные:</strong></p>';
+                    secondary_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'medium';
+                        html += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                    
+                    html += '<p><strong>Long-tail:</strong></p>';
+                    long_tail_keywords.forEach(kw => {
+                        const comp = competition[kw] || 'low';
+                        html += `<span class="keyword-tag competition-${comp}">${kw}</span>`;
+                    });
+                }
+                resultEl.innerHTML = html;
+            } else if (prefix === 'recommendations') {
+                let html = '<h4>💡 SEO Рекомендации</h4>';
+                if (result.recommendations) {
+                    let recs = result.recommendations;
+                    
+                    // Extract JSON from string if needed
+                    if (typeof recs === 'string') {
+                        try {
+                            const jsonMatch = recs.match(/```json\s*([\s\S]*?)\s*```/);
+                            if (jsonMatch) {
+                                recs = JSON.parse(jsonMatch[1]);
+                            } else {
+                                recs = JSON.parse(recs);
+                            }
+                        } catch (e) {
+                            console.error('Failed to parse recommendations:', e);
+                        }
+                    }
+                    
+                    if (recs.priority_issues && recs.priority_issues.length > 0) {
+                        html += '<h5>Приоритетные проблемы:</h5><ul>';
+                        recs.priority_issues.forEach(issue => {
+                            html += `<li><strong>${issue.issue}</strong> (${issue.severity}): ${issue.solution}</li>`;
+                        });
+                        html += '</ul>';
+                    }
+                    if (recs.quick_wins) {
+                        html += '<h5>Быстрые результаты:</h5><ul>';
+                        recs.quick_wins.forEach(win => html += `<li>${win}</li>`);
+                        html += '</ul>';
+                    }
+                    if (recs.long_term_improvements) {
+                        html += '<h5>Долгосрочные улучшения:</h5><ul>';
+                        recs.long_term_improvements.forEach(imp => html += `<li>${imp}</li>`);
+                        html += '</ul>';
+                    }
+                }
+                resultEl.innerHTML = html;
+            } else if (prefix === 'fetch') {
+                let html = '<h4>📄 Загруженный контент</h4>';
+                if (result.data) {
+                    html += `<p><strong>Title:</strong> ${result.data.title || 'N/A'}</p>`;
+                    html += `<p><strong>Description:</strong> ${result.data.description || 'N/A'}</p>`;
+                    html += `<p><strong>URL:</strong> ${result.data.url || 'N/A'}</p>`;
+                    html += `<p><strong>Контент:</strong></p>`;
+                    html += `<textarea style="width:100%;min-height:200px;">${result.data.content || ''}</textarea>`;
+                }
+                resultEl.innerHTML = html;
+            }
+            
+            resultEl.classList.add('show');
         }
+
+        // Check API health on load
+        fetch('/api/v1/health')
+            .then(r => r.json())
+            .then(data => console.log('API Status:', data))
+            .catch(err => console.error('API Error:', err));
     </script>
 </body>
 </html>

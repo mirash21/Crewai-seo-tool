@@ -21,11 +21,13 @@ def main():
     # Load configuration
     try:
         config_loader = ConfigLoader()
+        logtail_config = config_loader.logging.get('logtail', {})
         logger = setup_logger(
             name="seo_tool",
             log_file=config_loader.logging.get('file'),
             level=config_loader.logging.get('level'),
-            format_str=config_loader.logging.get('format')
+            format_str=config_loader.logging.get('format'),
+            enable_logtail=logtail_config.get('enabled', True)
         )
         
         logger.info("=" * 60)

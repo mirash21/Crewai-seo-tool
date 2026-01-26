@@ -1,0 +1,8 @@
+seo-tool:
+  image: mirash2008/crewai-seo-tool:latest
+  container_name: crewai-seo-tool
+  ports:
+    - "8000:8000"
+  env_file:
+    - .env
+  restart: always

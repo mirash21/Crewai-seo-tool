@@ -28,6 +28,11 @@ logging:
   level: "INFO"
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
   file: "logs/seo_tool.log"
+  # Better Stack LogTail configuration
+  logtail:
+    enabled: true
+    source_token: "${LOGTAIL_SOURCE_TOKEN}"
+    ingest_host: "in.logs.betterstack.com"
 
 languages:
   - "ru"
