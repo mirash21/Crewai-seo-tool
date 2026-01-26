@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   seo-tool:
-    image: mirash21/crewai-seo-tool:latest
+    image: mirash2008/crewai-seo-tool:latest
     container_name: crewai-seo-tool
     ports:
       - "8000:8000"

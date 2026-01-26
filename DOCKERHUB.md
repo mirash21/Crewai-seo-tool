@@ -4,8 +4,8 @@
 
 ### Pull and Run
 ```bash
-docker pull mirash21/crewai-seo-tool:latest
-docker run -d -p 8000:8000 --env-file .env mirash21/crewai-seo-tool:latest
+docker pull mirash2008/crewai-seo-tool:latest
+docker run -d -p 8000:8000 --env-file .env mirash2008/crewai-seo-tool:latest
 ```
 
 ### With Docker Compose
@@ -13,7 +13,7 @@ docker run -d -p 8000:8000 --env-file .env mirash21/crewai-seo-tool:latest
 version: '3.8'
 services:
   seo-tool:
-    image: mirash21/crewai-seo-tool:latest
+    image: mirash2008/crewai-seo-tool:latest
     container_name: crewai-seo-tool
     ports:
       - "8000:8000"
@@ -102,4 +102,4 @@ docker exec -it crewai-seo-tool /bin/bash
 
 For issues and questions:
 - GitHub: https://github.com/mirash21/Crewai-seo-tool
-- Docker Hub: https://hub.docker.com/r/mirash21/crewai-seo-tool
+- Docker Hub: https://hub.docker.com/r/mirash2008/crewai-seo-tool

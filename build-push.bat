@@ -2,7 +2,7 @@
 REM Build and push Docker images to Docker Hub
 
 REM Settings
-set DOCKERHUB_USERNAME=mirash21
+set DOCKERHUB_USERNAME=mirash2008
 set IMAGE_NAME=crewai-seo-tool
 set TAG=latest
 

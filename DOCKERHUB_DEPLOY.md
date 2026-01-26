@@ -96,7 +96,7 @@ ssh root@185.117.155.237 "cd /var/www/crewai-seo-tool && ./update-server.sh"
 https://github.com/mirash21/Crewai-seo-tool/actions
 
 ### Docker Hub
-https://hub.docker.com/r/mirash21/crewai-seo-tool
+https://hub.docker.com/r/mirash2008/crewai-seo-tool
 
 ### На сервере
 ```bash
@@ -108,7 +108,7 @@ docker logs crewai-seo-tool
 
 ### Образ не обновляется
 ```bash
-docker pull mirash21/crewai-seo-tool:latest --no-cache
+docker pull mirash2008/crewai-seo-tool:latest --no-cache
 ```
 
 ### Контейнер не запускается
@@ -119,7 +119,7 @@ docker-compose -f docker-compose-hub.yml logs
 ### Нужно откатиться на предыдущую версию
 ```bash
 # На сервере
-docker pull mirash21/crewai-seo-tool:previous-tag
+docker pull mirash2008/crewai-seo-tool:previous-tag
 # Отредактируйте docker-compose-hub.yml с тегом
 docker-compose -f docker-compose-hub.yml up -d
 ```
